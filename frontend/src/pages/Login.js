@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
+import { getApiErrorMessage } from '../utils/formatters';
 import {
   BrandLogoIcon,
   CheckCircleIcon,
@@ -33,7 +34,7 @@ export default function Login() {
       login(data.user, data.token);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.message || err.message || 'Login failed. Please check your credentials.');
+      setError(getApiErrorMessage(err, 'Login failed. Please check your credentials.', api.defaults?.baseURL));
     } finally {
       setLoading(false);
     }

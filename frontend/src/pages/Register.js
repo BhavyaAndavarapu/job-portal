@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import api from '../api/axios';
 import { useAuth } from '../context/AuthContext';
+import { getApiErrorMessage } from '../utils/formatters';
 import {
   BrandLogoIcon,
   BriefcaseIcon,
@@ -32,7 +33,7 @@ export default function Register() {
       login(data.user, data.token);
       navigate(data.user?.role === 'recruiter' ? '/recruiter/dashboard' : '/');
     } catch (err) {
-      setError(err.response?.data?.message || err.message || 'Registration failed.');
+      setError(getApiErrorMessage(err, 'Registration failed.', api.defaults?.baseURL));
     } finally {
       setLoading(false);
     }

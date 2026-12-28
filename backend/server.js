@@ -16,15 +16,44 @@ const companyRoutes = require('./routes/companyRoutes');
 
 const app = express();
 
-app.use(cors({
-  origin: [
-    'https://job-portal-81hn.vercel.app',
-    'http://localhost:3000'
-  ],
+const extraOrigins = (process.env.CORS_ORIGIN || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  if (
+    origin === 'http://localhost:3000' ||
+    origin === 'http://127.0.0.1:3000' ||
+    origin === 'https://job-portal-frontend-omega-mocha.vercel.app' ||
+    origin === 'https://job-portal-81hn.vercel.app' ||
+    extraOrigins.includes(origin)
+  ) {
+    return true;
+  }
+  try {
+    const parsed = new URL(origin);
+    return parsed.protocol === 'https:' && parsed.hostname.endsWith('.vercel.app');
+  } catch {
+    return false;
+  }
+}
+
+const corsOptions = {
+  origin(origin, callback) {
+    callback(null, isAllowedOrigin(origin));
+  },
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
-}));
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 app.use(express.json());
 
+app.get('/', (req, res) => res.json({ status: 'ok', message: 'JobPortal API is running' }));
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
 app.use('/api/auth', authRoutes);

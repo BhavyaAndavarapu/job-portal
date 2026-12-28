@@ -16,7 +16,6 @@ import {
   MapPinIcon,
   BriefcaseIcon,
   ClockIcon,
-  DollarIcon,
   CheckCircleIcon,
   AlertCircleIcon,
   XIcon,
@@ -554,8 +553,7 @@ export default function JobList() {
                           {job.location || 'Remote'}
                         </span>
                         {salary && (
-                          <span className="meta-item" style={{ color: 'var(--success)', fontWeight: 600 }}>
-                            <DollarIcon width={13} height={13} />
+                          <span className="salary-pill">
                             {salary}
                           </span>
                         )}

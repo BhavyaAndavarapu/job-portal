@@ -5,6 +5,7 @@ import {
   getInitials,
   getAvatarTone,
   safeExternalUrl,
+  getApiErrorMessage,
   STATUS_META
 } from './formatters';
 
@@ -60,5 +61,10 @@ describe('formatters utilities', () => {
       'hired',
       'rejected'
     ]);
+  });
+
+  test('getApiErrorMessage surfaces helpful message for unreachable API', () => {
+    expect(getApiErrorMessage({ response: { data: { message: 'Invalid credentials.' } } }, 'Fallback')).toBe('Invalid credentials.');
+    expect(getApiErrorMessage({ message: 'Network Error' }, 'Fallback', 'https://api.example.com/api')).toContain('Cannot reach https://api.example.com/api');
   });
 });

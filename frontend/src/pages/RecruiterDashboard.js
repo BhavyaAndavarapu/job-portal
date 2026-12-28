@@ -20,7 +20,6 @@ import {
   EditIcon,
   TrashIcon,
   MapPinIcon,
-  DollarIcon,
   ClockIcon,
   CheckCircleIcon,
   AlertCircleIcon,
@@ -466,8 +465,7 @@ export default function RecruiterDashboard() {
                           {job.location || 'Remote'}
                         </span>
                         {salary && (
-                          <span className="meta-item" style={{ color: 'var(--success)', fontWeight: 600 }}>
-                            <DollarIcon width={13} height={13} />
+                          <span className="salary-pill">
                             {salary}
                           </span>
                         )}
@@ -638,15 +636,15 @@ export default function RecruiterDashboard() {
                             background: 'var(--bg-canvas)'
                           }}
                         >
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap' }}>
-                            <div style={{ display: 'flex', gap: '0.8rem', alignItems: 'center' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.85rem', flexWrap: 'wrap' }}>
+                            <div style={{ display: 'flex', gap: '0.8rem', alignItems: 'center', flex: '1 1 260px', minWidth: 0 }}>
                               <div
                                 className="monogram"
                                 style={{ background: tone.bg, color: tone.color, borderColor: tone.border }}
                               >
                                 {getInitials(a.candidate_name)}
                               </div>
-                              <div>
+                              <div style={{ minWidth: 0 }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                                   <strong style={{ fontSize: '0.96rem' }}>{a.candidate_name}</strong>
                                   <span className={`badge badge-${statusMeta.tone}`}>
@@ -664,7 +662,7 @@ export default function RecruiterDashboard() {
                                     {a.candidate_email}
                                   </a>
                                   <span className="meta-item">
-                                    {a.experience_years || 0} yrs experience
+                                    {a.experience_years || 0} yrs exp
                                   </span>
                                   <span className="meta-item">
                                     Applied {formatRelativeDate(a.applied_at)}
@@ -673,7 +671,7 @@ export default function RecruiterDashboard() {
                               </div>
                             </div>
 
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
                               {resumeHref && (
                                 <a
                                   href={resumeHref}

@@ -107,3 +107,14 @@ export function safeExternalUrl(url) {
     return null;
   }
 }
+
+export function getApiErrorMessage(err, fallback, baseUrl) {
+  if (err?.response?.data?.message) {
+    return err.response.data.message;
+  }
+  if (!err?.response) {
+    const target = baseUrl || 'the API server';
+    return `Cannot reach ${target}. Verify the backend is deployed/running and REACT_APP_API_URL is set.`;
+  }
+  return err.message || fallback;
+}

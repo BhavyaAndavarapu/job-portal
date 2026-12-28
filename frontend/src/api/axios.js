@@ -1,7 +1,16 @@
 import axios from 'axios';
 
+function resolveBaseUrl() {
+  const configured = process.env.REACT_APP_API_URL?.trim();
+  if (configured) return configured.replace(/\/+$/, '');
+  if (typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+    return 'http://localhost:5000/api';
+  }
+  return 'https://job-portal-backend-liard-nu.vercel.app/api';
+}
+
 const api = axios.create({
-  baseURL: process.env.REACT_APP_API_URL || 'https://job-portal-seven-blond.vercel.app/api'
+  baseURL: resolveBaseUrl()
 });
 
 // Attach JWT token to every request if present
