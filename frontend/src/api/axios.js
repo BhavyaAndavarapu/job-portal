@@ -2,7 +2,9 @@ import axios from 'axios';
 
 function resolveBaseUrl() {
   const configured = process.env.REACT_APP_API_URL?.trim();
-  if (configured) return configured.replace(/\/+$/, '');
+  if (configured && !configured.includes('your-backend-url')) {
+    return configured.replace(/\/+$/, '');
+  }
   if (typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname)) {
     return 'http://localhost:5000/api';
   }

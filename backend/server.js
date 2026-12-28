@@ -13,6 +13,7 @@ const authRoutes = require('./routes/authRoutes');
 const jobRoutes = require('./routes/jobRoutes');
 const applicationRoutes = require('./routes/applicationRoutes');
 const companyRoutes = require('./routes/companyRoutes');
+const pool = require('./config/db');
 
 const app = express();
 
@@ -54,7 +55,18 @@ app.options('*', cors(corsOptions));
 app.use(express.json());
 
 app.get('/', (req, res) => res.json({ status: 'ok', message: 'JobPortal API is running' }));
-app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+app.get('/api/health', async (req, res) => {
+  if (req.query.db !== '1') {
+    return res.json({ status: 'ok' });
+  }
+  try {
+    await pool.query('SELECT 1');
+    return res.json({ status: 'ok', db: 'connected' });
+  } catch (err) {
+    console.error('Health DB check failed:', err.code || err.message);
+    return res.status(500).json({ status: 'error', db: 'disconnected', code: err.code || 'DB_ERROR' });
+  }
+});
 
 app.use('/api/auth', authRoutes);
 app.use('/api/jobs', jobRoutes);
