@@ -13,4 +13,27 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// Clear stale/invalid JWT sessions automatically when the API rejects the token
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error.response?.status;
+    const message = error.response?.data?.message;
+    const requestUrl = error.config?.url || '';
+    const isLoginRequest = requestUrl.includes('/auth/login');
+
+    const isTokenFailure =
+      !isLoginRequest &&
+      (status === 401 || (status === 403 && message === 'Invalid or expired token.'));
+
+    if (isTokenFailure && localStorage.getItem('token')) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.dispatchEvent(new CustomEvent('auth:expired'));
+    }
+
+    return Promise.reject(error);
+  }
+);
+
 export default api;
